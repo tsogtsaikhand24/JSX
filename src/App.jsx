@@ -55,6 +55,7 @@ function App() {
               value={input}
               onChange={(e) => setInput(e.target.value)}
             />
+
             <button className="btn" onClick={addTask}>
               Add
             </button>
@@ -75,12 +76,14 @@ function App() {
             <ul className="task-list">
               {filteredTasks.map((task) => (
                 <li key={task.id} className={task.completed ? "done" : ""}>
-                  <input
-                    type="checkbox"
-                    checked={task.completed}
-                    onChange={() => toggleTask(task.id)}
-                  />
-                  <span>{task.text}</span>
+                  <div className="checkinput">
+                    <input
+                      type="checkbox"
+                      checked={task.completed}
+                      onChange={() => toggleTask(task.id)}
+                    />
+                    <span>{task.text}</span>
+                  </div>
                   <button
                     className="delete-btn"
                     onClick={() => removeTask(task.id)}

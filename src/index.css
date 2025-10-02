@@ -1,3 +1,9 @@
+ul {
+  padding-left: 0; /* padding-г арилгах */
+  margin: 0; /* margin-г арилгах */
+  list-style-type: none; /* bullet-г арилгах */
+}
+
 .container {
   display: flex;
   justify-content: center;
@@ -6,7 +12,7 @@
 .smallbox {
   border: none;
   width: 377px;
-  height: 290px;
+  height: 100%;
   padding: 24px, 16px, 24px, 16px;
   box-shadow: 0 1px 10px rgba(0.3, 0.3, 0.3, 0.3);
   border-radius: 5px;
@@ -44,6 +50,7 @@
   gap: 6px;
   margin-left: 16px;
   margin-top: 19px;
+  margin-bottom: 20px;
 }
 
 .all {
@@ -98,8 +105,33 @@
   text-decoration: none;
 }
 .task-list li {
+  width: 320px;
+  height: 50px;
   display: flex;
-  justify-content: flex-start;
+  justify-content: space-between;
   align-items: center;
   gap: 40px;
+  border: none;
+  border-radius: 3px;
+  background-color: #f9fafb;
+}
+.delete-btn {
+  width: 77px;
+  height: 30px;
+  background-color: #fef2f2;
+  border: none;
+  border-radius: 6px;
+  color: #ef4444;
+  left: 300px;
+}
+.checkinput {
+  display: flex;
+  gap: 10px;
+}
+.task-list {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+
+  gap: 5px;
 }
