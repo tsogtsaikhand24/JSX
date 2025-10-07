@@ -1,3 +1,5 @@
+// export default App;
+
 import { useState } from "react";
 import "./App.css";
 
@@ -46,7 +48,7 @@ function App() {
     <>
       <div className="container">
         <div className="smallbox">
-          <h1 className="title">To-Do list </h1>
+          <h1 className="title">To-Do List </h1>
           <div className="inputdiv">
             <input
               className="inputbox"
@@ -60,14 +62,24 @@ function App() {
               Add
             </button>
             <div className="btndiv">
-              <button className="all" onClick={() => setFilter("all")}>
+              <button
+                className={`all btn2 ${filter === "all" ? "activebtn" : ""}`}
+                onClick={() => setFilter("all")}
+              >
                 All
               </button>
-              <button className="active" onClick={() => setFilter("active")}>
+              <button
+                className={`active btn2 ${
+                  filter === "active" ? "activebtn" : ""
+                }`}
+                onClick={() => setFilter("active")}
+              >
                 Active
               </button>
               <button
-                className="completed"
+                className={`completed btn2 ${
+                  filter === "completed" ? "activebtn" : ""
+                }`}
                 onClick={() => setFilter("completed")}
               >
                 Completed
@@ -82,7 +94,9 @@ function App() {
                       checked={task.completed}
                       onChange={() => toggleTask(task.id)}
                     />
-                    <span>{task.text}</span>
+                    <span className={`txt ${task.completed ? "done" : ""}`}>
+                      {task.text}
+                    </span>
                   </div>
                   <button
                     className="delete-btn"
